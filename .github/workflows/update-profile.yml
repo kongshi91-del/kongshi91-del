@@ -19,8 +19,6 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests
       - name: Refresh contribution section
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/contrib_watch.py --readme README.md --svg assets
       - name: Commit if changed
         run: |

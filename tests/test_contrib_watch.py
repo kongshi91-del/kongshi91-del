@@ -47,6 +47,34 @@ class RenderTest(unittest.TestCase):
             xml.dom.minidom.parseString(cw.render_svg(DATA, theme).encode("utf-8"))
 
 
+class FetchTest(unittest.TestCase):
+    def test_rate_limit_retried_and_no_actions_token_sent(self):
+        import io
+        import urllib.error
+        from email.message import Message
+        from unittest import mock
+
+        headers = Message()
+        headers["Retry-After"] = "1"
+        limited = urllib.error.HTTPError("u", 403, "rate limit", headers, io.BytesIO(b"{}"))
+        ok = mock.MagicMock()
+        ok.__enter__.return_value = io.BytesIO(b'{"items": []}')
+        sent = []
+
+        def fake_urlopen(request, timeout):
+            sent.append(request.get_header("Authorization"))
+            if len(sent) == 1:
+                raise limited
+            return ok
+
+        with mock.patch.dict("os.environ", {"GITHUB_TOKEN": "actions-token"}, clear=False), \
+             mock.patch.object(cw.urllib.request, "urlopen", fake_urlopen), \
+             mock.patch.object(cw.time, "sleep") as sleep:
+            self.assertEqual(cw._search("x"), [])
+        self.assertEqual(sent, [None, None])
+        sleep.assert_called_once_with(1)
+
+
 class DiffTest(unittest.TestCase):
     def test_merge_and_comment_events(self):
         old = cw.snapshot(DATA)

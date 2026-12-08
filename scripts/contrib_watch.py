@@ -35,17 +35,27 @@ END = "<!--CONTRIB:END-->"
 # ---------------------------------------------------------------- fetch
 
 def _get(path: str) -> dict:
+    # 只用匿名请求：Actions 自带的 GITHUB_TOKEN 搜不到别人的仓库（403，且会漏数据）。
+    # 想要更高额度可设 CONTRIB_WATCH_TOKEN（个人令牌），它对公开仓库的搜索是完整的。
     headers = {"User-Agent": "contrib-watch", "Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
+    token = os.environ.get("CONTRIB_WATCH_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(API + path, headers=headers)
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             with urllib.request.urlopen(request, timeout=30) as resp:
                 return json.load(resp)
+        except urllib.error.HTTPError as err:
+            # 403/429 = 限流：搜索接口匿名额度是每分钟 10 次，等到窗口重置再试
+            if err.code not in (403, 429) or attempt == 3:
+                raise
+            reset = err.headers.get("X-RateLimit-Reset")
+            wait = int(err.headers.get("Retry-After") or 0) or (
+                max(1, int(reset) - int(time.time()) + 1) if reset else 20)
+            time.sleep(min(wait, 65))
         except (urllib.error.URLError, TimeoutError):
-            if attempt == 2:
+            if attempt == 3:
                 raise
             time.sleep(3 * (attempt + 1))
     raise AssertionError("unreachable")
