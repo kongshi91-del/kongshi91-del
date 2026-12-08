@@ -1,0 +1,12 @@
+{
+  "prs": [
+    {"url": "https://github.com/a/b/pull/7", "repo": "a/b", "number": 7, "title": "Fix | pipe in title", "state": "closed", "merged": true, "is_pr": true, "comments": 2, "updated_at": "2026-12-05T00:00:00Z"},
+    {"url": "https://github.com/a/b/pull/9", "repo": "a/b", "number": 9, "title": "Open work", "state": "open", "merged": false, "is_pr": true, "comments": 0, "updated_at": "2026-12-07T00:00:00Z"}
+  ],
+  "issues": [
+    {"url": "https://github.com/c/d/issues/1", "repo": "c/d", "number": 1, "title": "A bug report", "state": "closed", "merged": false, "is_pr": false, "comments": 1, "updated_at": "2026-12-01T00:00:00Z"}
+  ],
+  "candidates": [
+    {"url": "https://github.com/a/b/issues/42", "repo": "a/b", "number": 42, "title": "Docs typo", "state": "open", "merged": false, "is_pr": false, "comments": 0, "updated_at": "2026-12-06T00:00:00Z"}
+  ]
+}

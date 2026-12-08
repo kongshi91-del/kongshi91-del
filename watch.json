@@ -1,0 +1,10 @@
+{
+  "user": "536523389",
+  "targets": [
+    "pingdotgg/t3code",
+    "crewAIInc/crewAI",
+    "run-llama/llama_index"
+  ],
+  "labels": ["good first issue", "help wanted", "documentation"],
+  "max_candidates": 5
+}
