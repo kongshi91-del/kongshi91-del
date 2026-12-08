@@ -93,7 +93,9 @@ def fetch(cfg: dict) -> dict:
     candidates = []
     for repo in cfg.get("targets", []):
         limit = cfg.get("max_candidates", 5)
-        found = _search(f"repo:{repo} is:issue is:open no:assignee label:{labels}", per_page=limit, sort="created")
+        # -linked:pr + 评论少：排除已经有人提 PR 或排队认领的（crewAI #8071 就是 5 人认领、8 个 PR）
+        found = _search(f"repo:{repo} is:issue is:open no:assignee -linked:pr comments:<3 label:{labels}",
+                        per_page=limit, sort="created")
         labeled = bool(found)
         if not found:
             # 仓库没有带新手标签的开放 issue 时：退而求其次，找没人认领、也没有关联 PR 的
