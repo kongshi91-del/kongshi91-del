@@ -34,11 +34,7 @@
   <img alt="开源贡献进度" src="assets/contrib-light.svg" width="560">
 </picture>
 
-**下一步**：从下面的候选 issue 里挑一条，提第一个 PR
+**下一步**：从下面的候选 issue 里挑一条，先在 issue 下留言认领，再提第一个 PR
 
-| 状态 | 类型 | 仓库 | 标题 |
-| --- | --- | --- | --- |
-| ⚪ 已关闭 | Issue | `pingdotgg/t3code` | [`ProviderAdapterTurnStartError` 的真实 cause 完全不可观…](https://github.com/pingdotgg/t3code/issues/48560) |
-| ⚪ 已关闭 | Issue | `pingdotgg/t3code` | [provider 未协商 image 能力时，T3 直接放弃整轮，而不是降级成"附件路径 + …](https://github.com/pingdotgg/t3code/issues/48559) |
-| ⚪ 已关闭 | Issue | `pingdotgg/t3code` | [一次 turn-start 失败后线程无法自愈；`resume-fallback-handof…](https://github.com/pingdotgg/t3code/issues/48564) |
+_还没有对外部仓库的 PR 或 issue。_
 <!--CONTRIB:END-->

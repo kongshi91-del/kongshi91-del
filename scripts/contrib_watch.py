@@ -113,7 +113,7 @@ def stage(s: dict) -> tuple[int, str]:
         return 2, "PR 在审，留意 review 意见并及时回复"
     if s["issues"]:
         return 1, "从下面的候选 issue 里挑一条，提第一个 PR"
-    return 0, "先在目标仓库提一个高质量 issue"
+    return 0, "从下面的候选 issue 里挑一条，先在 issue 下留言认领，再提第一个 PR"
 
 
 # ---------------------------------------------------------------- render
